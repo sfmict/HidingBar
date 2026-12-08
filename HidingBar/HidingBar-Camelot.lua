@@ -142,10 +142,6 @@ function hb:grabDefButtons()
 			for i = 1, #p.btnPoints do
 				self.SetPoint(tracking.Button, unpack(p.btnPoints[i]))
 			end
-			if p.indicatorFramePoint then
-				self.ClearAllPoints(MinimapCluster.IndicatorFrame)
-				self.SetPoint(MinimapCluster.IndicatorFrame, unpack(p.indicatorFramePoint))
-			end
 		end)
 
 		p.name = "MinimapCluster.Tracking"
@@ -163,14 +159,6 @@ function hb:grabDefButtons()
 		self.ClearAllPoints(tracking.Button)
 		self.SetPoint(tracking.Button, "CENTER")
 		self:setHooks(tracking.Button)
-
-		local indicatorFrame = MinimapCluster.IndicatorFrame
-		local point, rFrame, rPoint, x, y = self.GetPoint(indicatorFrame)
-		if rFrame == tracking then
-			p.indicatorFramePoint = {point, rFrame, rPoint, x, y}
-			self.ClearAllPoints(indicatorFrame)
-			self.SetPoint(indicatorFrame, "TOPRIGHT", MinimapCluster.BorderTop, "BOTTOMLEFT", 0, 0)
-		end
 
 		if checkMasqueConditions(tracking.Button, self:getMBtnSettings(tracking)) then
 			local icon = tracking.Button.StateTexture

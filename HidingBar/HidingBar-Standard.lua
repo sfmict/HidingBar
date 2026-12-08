@@ -70,21 +70,8 @@ function hb:grabDefButtons()
 				bar:updateTooltipPosition()
 			end
 		end)
-		local normalTexture = GameTimeFrame:GetNormalTexture()
-		local pushedTexture, highlightTexture
-		if normalTexture then -- 12.1.5
-			p.normalTexCoord = {normalTexture:GetTexCoord()}
-			normalTexture:SetTexCoord(0, .8, 0, .8)
-			pushedTexture = GameTimeFrame:GetPushedTexture()
-			p.pushedTexCoord = {pushedTexture:GetTexCoord()}
-			pushedTexture:SetTexCoord(0, .8, 0, .8)
-			highlightTexture = GameTimeFrame:GetHighlightTexture()
-			p.highlightTexCoord = {highlightTexture:GetTexCoord()}
-			highlightTexture:SetTexCoord(0, .8, 0, .8)
-		else -- 12.1.7
-			GameTimeFrame.Icon = GameTimeFrame.StateTexture
-			GameTimeFrame.Icon:SetTexCoord(0, .8, 0, .8)
-		end
+		GameTimeFrame.Icon = GameTimeFrame.StateTexture
+		GameTimeFrame.Icon:SetTexCoord(0, .8, 0, .8)
 
 		local AddonCompartmentFrame = AddonCompartmentFrame
 		local point, rFrame, rPoint, x, y = AddonCompartmentFrame:GetPoint()
@@ -99,28 +86,14 @@ function hb:grabDefButtons()
 		end
 
 		if checkMasqueConditions(GameTimeFrame) then
-			local icon = GameTimeFrame:CreateTexture(nil, "BACKGROUND")
-			if normalTexture then -- 12.1.5
-				icon:SetAtlas(normalTexture:GetAtlas())
-				icon:SetTexCoord(normalTexture:GetTexCoord())
-				icon:SetSize(normalTexture:GetSize())
-				self.HookScript(GameTimeFrame, "OnMouseDown", function() icon:SetScale(.9) end)
-				self.HookScript(GameTimeFrame, "OnMouseUp", function() icon:SetScale(1) end)
-				self:setTexCurCoord(icon, icon:GetTexCoord())
-			else -- 12.1.7 fix
-				icon = GameTimeFrame.StateTexture
-				self.HookScript(GameTimeFrame, "OnMouseDown", function() icon:SetScale(.9) end)
-				self.HookScript(GameTimeFrame, "OnMouseUp", function() icon:SetScale(1) end)
-				self:setTexCurCoord(icon, icon:GetTexCoord())
-			end
+			icon = GameTimeFrame.StateTexture
+			self.HookScript(GameTimeFrame, "OnMouseDown", function() icon:SetScale(.9) end)
+			self.HookScript(GameTimeFrame, "OnMouseUp", function() icon:SetScale(1) end)
+			self:setTexCurCoord(icon, icon:GetTexCoord())
 			icon.SetTexCoord = self.setTexCoord
 
 			self.MSQ_Button_Data[GameTimeFrame] = {
-				_Normal = normalTexture,
-				_Pushed = pushedTexture,
-				_Highlight = highlightTexture,
 				_Icon = icon,
-				_IsNormalIcon = true,
 				_Group = self.MSQ_MButton,
 			}
 			local data = {
@@ -159,7 +132,7 @@ function hb:grabDefButtons()
 	local tracking = self:getFrameFromPath("MinimapCluster.Tracking")
 	if tracking and self:ignoreCheck("MinimapCluster.Tracking") and not self.btnParams[tracking] then
 		tracking.rButton = tracking.Button
-		tracking.Icon = tracking.Button:GetNormalTexture() or tracking.Button.StateTexture -- 12.1.7 fix
+		tracking.Icon = tracking.Button.StateTexture
 		tracking.Button.Icon = tracking.Icon
 		self:setHooks(tracking)
 		self:setSecureHooks(tracking)
@@ -202,7 +175,7 @@ function hb:grabDefButtons()
 		if rFrame == tracking then
 			p.indicatorFramePoint = {point, rFrame, rPoint, x, y}
 			self.ClearAllPoints(indicatorFrame)
-			self.SetPoint(indicatorFrame, "TOPRIGHT", MinimapCluster.BorderTop, "BOTTOMLEFT", 0, 0)
+			self.SetPoint(indicatorFrame, "TOPRIGHT", MinimapCluster.ZoneTextButton, "BOTTOMLEFT", 0, 0)
 		end
 
 		if checkMasqueConditions(tracking.Button, self:getMBtnSettings(tracking)) then
